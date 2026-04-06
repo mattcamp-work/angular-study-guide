@@ -1,3 +1,49 @@
 :host {
   display: block;
 }
+
+.flow-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem 0.25rem;
+}
+
+.flow-step {
+  flex: 1 1 7rem;
+  min-width: 6.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(226 232 240);
+  background: rgb(255 255 255);
+  padding: 0.75rem 0.875rem;
+}
+
+.flow-step-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(15 23 42);
+}
+
+.flow-step-note {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: rgb(100 116 139);
+}
+
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  padding: 0 0.125rem;
+  font-size: 1.125rem;
+  color: rgb(148 163 184);
+  flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+  .flow-arrow {
+    display: none;
+  }
+}

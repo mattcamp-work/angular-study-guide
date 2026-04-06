@@ -1,0 +1,10 @@
+<p-card styleClass="border border-slate-200/80 shadow-sm">
+  <p class="mb-3 text-xs font-medium uppercase tracking-wide text-slate-500">Child component</p>
+  <p class="mb-4 text-sm leading-relaxed text-slate-600">
+    Buttons here only <em>emit</em>—they do not update the status line above. The parent owns follow-up work.
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <p-button label="Save" (onClick)="save()" />
+    <p-button label="Select" severity="secondary" (onClick)="select()" />
+  </div>
+</p-card>

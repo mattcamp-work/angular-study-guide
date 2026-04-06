@@ -1,15 +1,41 @@
-<section class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Child → parent events</h1>
-    <p class="mt-2 max-w-prose leading-relaxed text-slate-600">
-      Placeholder for outputs, callbacks, and patterns for lifting state or actions up the tree.
+<section class="child-parent-events-lesson space-y-8">
+  <header class="space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">3. Child to parent events</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Outputs lift intent up the tree</h1>
+    <p class="max-w-prose leading-relaxed text-slate-600">
+      Children stay dumb about app-wide rules: they emit structured events. The parent decides what the event
+      means—toast, HTTP call, router navigation, or updating shared state.
     </p>
-  </div>
-  <p-card styleClass="shadow-sm border border-slate-200/80">
-    <div
-      class="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600"
-    >
-      Lesson content goes here
+  </header>
+
+  <p-card header="Parent status" styleClass="shadow-sm border border-slate-200/80">
+    <div class="space-y-3">
+      <p class="text-sm font-medium text-slate-800">{{ status() }}</p>
+      <p class="text-xs text-slate-500">
+        Events received:
+        <span class="font-mono text-slate-700">{{ eventCount() }}</span>
+      </p>
     </div>
   </p-card>
+
+  <p-card header="Emitted payload (what the parent received)" styleClass="shadow-sm border border-slate-200/80">
+    @if (lastPayload(); as payload) {
+      <pre
+        class="overflow-x-auto rounded-md border border-slate-200 bg-slate-900 p-4 text-xs leading-relaxed text-emerald-100"
+        aria-label="Last event payload JSON"
+      >{{ payload | json }}</pre>
+    } @else {
+      <p class="text-sm text-slate-500">No payload yet—the object from the child will appear here as JSON.</p>
+    }
+  </p-card>
+
+  <div>
+    <p class="mb-3 text-sm text-slate-600">
+      Parent wiring (conceptually):
+      <code class="rounded bg-slate-100 px-1 py-0.5 text-xs"
+        >(actionTriggered)=&quot;onChildAction($event)&quot;</code
+      >
+    </p>
+    <app-child-parent-toolbar-child (actionTriggered)="onChildAction($event)" />
+  </div>
 </section>

@@ -1,15 +1,133 @@
-<section class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">UI states</h1>
-    <p class="mt-2 max-w-prose leading-relaxed text-slate-600">
-      Placeholder for loading, empty, error, and success—and communicating them clearly in the UI.
+<section class="ui-states-lesson space-y-8">
+  <header class="space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">12. UI states / edge cases</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Make every async screen explicit</h1>
+    <p class="max-w-prose leading-relaxed text-slate-600">
+      In interviews, “what happens while we wait?” and “what if the list is empty or the call fails?” come up
+      constantly. Shipping a single component that models <em>all four</em> phases keeps you from silently
+      showing wrong data or blank screens.
     </p>
-  </div>
+  </header>
+
+  <p-card header="Talking points (interview)" styleClass="shadow-sm border border-slate-200/80">
+    <ul class="list-inside list-disc space-y-2 text-sm leading-relaxed text-slate-700">
+      <li>
+        <strong class="text-slate-900">Loading</strong> — block duplicate submits, show skeletons or spinners,
+        don’t flash stale data from a previous route/search.
+      </li>
+      <li>
+        <strong class="text-slate-900">Empty</strong> — distinguish “no data yet” from “query returned zero rows”;
+        pair with a clear CTA when it makes sense.
+      </li>
+      <li>
+        <strong class="text-slate-900">Error</strong> — human-readable message, correlation id in logs only,
+        offer retry or support path; avoid leaking stack traces in prod UI.
+      </li>
+      <li>
+        <strong class="text-slate-900">Success</strong> — render the real content; consider optimistic updates vs
+        confirmed server state when discussing trade-offs.
+      </li>
+    </ul>
+  </p-card>
+
   <p-card styleClass="shadow-sm border border-slate-200/80">
-    <div
-      class="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600"
-    >
-      Lesson content goes here
+    <p class="mb-3 text-sm font-medium text-slate-800">Simulate server / store outcomes</p>
+    <p class="mb-4 text-xs text-slate-600">
+      This toolbar replaces an invisible HttpClient for the lesson. In a real feature, your service would flip
+      the same kind of discriminator based on responses or selectors.
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <p-button
+        label="Loading"
+        size="small"
+        [outlined]="phase() !== 'loading'"
+        (onClick)="setPhase('loading')"
+      />
+      <p-button
+        label="Empty"
+        size="small"
+        severity="secondary"
+        [outlined]="phase() !== 'empty'"
+        (onClick)="setPhase('empty')"
+      />
+      <p-button
+        label="Error"
+        size="small"
+        severity="danger"
+        [outlined]="phase() !== 'error'"
+        (onClick)="setPhase('error')"
+      />
+      <p-button
+        label="Success"
+        size="small"
+        severity="success"
+        [outlined]="phase() !== 'success'"
+        (onClick)="setPhase('success')"
+      />
+    </div>
+    <p class="mt-3 text-xs font-mono text-slate-600">
+      activePhase = <span class="text-violet-800">{{ phase() }}</span>
+    </p>
+  </p-card>
+
+  <p-card header="Screen preview" styleClass="shadow-sm border border-slate-200/80">
+    <div class="state-preview min-h-[14rem] rounded-md border border-slate-200 bg-slate-50/80 p-6">
+      @switch (phase()) {
+        @case ('loading') {
+          <div class="space-y-3" aria-busy="true">
+            <p class="text-sm font-medium text-slate-700">Loading</p>
+            <p class="text-xs text-slate-500">Skeleton / spinner region — user knows work is in flight.</p>
+            <div class="space-y-2">
+              <div class="h-3 w-full max-w-md animate-pulse rounded bg-slate-200"></div>
+              <div class="h-3 w-11/12 max-w-lg animate-pulse rounded bg-slate-200"></div>
+              <div class="h-3 w-4/5 max-w-sm animate-pulse rounded bg-slate-200"></div>
+            </div>
+          </div>
+        }
+        @case ('empty') {
+          <div class="flex max-w-lg flex-col items-start gap-2">
+            <p class="text-sm font-medium text-slate-700">Empty</p>
+            <p class="text-sm leading-relaxed text-slate-600">
+              Nothing to show yet—maybe the user has no saved invoices, or filters excluded every row. Pair this
+              block with guidance (“Create invoice”, widen filters…).
+            </p>
+          </div>
+        }
+        @case ('error') {
+          <div class="max-w-lg rounded-md border border-red-200 bg-red-50 px-4 py-3">
+            <p class="text-sm font-semibold text-red-900">Error</p>
+            <p class="mt-1 text-sm text-red-800">
+              Could not load billing data (demo). In production, log the trace id and keep this copy short.
+            </p>
+            <p class="mt-2 text-xs text-red-700">Tip: wire a Retry button to re-trigger the same fetch.</p>
+          </div>
+        }
+        @case ('success') {
+          <div>
+            <p class="mb-3 text-sm font-medium text-slate-700">Success</p>
+            <div class="overflow-hidden rounded-md border border-slate-200 bg-white">
+              <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th class="px-3 py-2 font-medium">Label</th>
+                    <th class="px-3 py-2 font-medium">Amount</th>
+                    <th class="px-3 py-2 font-medium">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  @for (r of rows; track r.id) {
+                    <tr>
+                      <td class="px-3 py-2 font-medium text-slate-900">{{ r.label }}</td>
+                      <td class="px-3 py-2 text-slate-700">{{ r.amount }}</td>
+                      <td class="px-3 py-2 text-slate-600">{{ r.status }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+      }
     </div>
   </p-card>
 </section>

@@ -1,15 +1,55 @@
-<section class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Parent / child</h1>
-    <p class="mt-2 max-w-prose leading-relaxed text-slate-600">
-      Placeholder for passing data down via inputs, content projection, and parent-driven composition.
+<section class="parent-child-lesson space-y-8">
+  <header class="space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">2. Parent to child data flow</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Passing data down with inputs</h1>
+    <p class="max-w-prose leading-relaxed text-slate-600">
+      The parent keeps the real data (here, which user is selected). It passes a read-only snapshot into a
+      child through an input binding so the child can render without knowing where the data came from.
     </p>
-  </div>
-  <p-card styleClass="shadow-sm border border-slate-200/80">
-    <div
-      class="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600"
-    >
-      Lesson content goes here
+  </header>
+
+  <p-card header="Parent owns the data" styleClass="shadow-sm border border-slate-200/80">
+    <div class="space-y-4">
+      <p class="text-sm leading-relaxed text-slate-600">
+        The array below and the “active user” id live in
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">ParentChildPage</code>. When you switch users,
+        only the parent updates its state; the child just re-renders with a new
+        <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">user</code> input.
+      </p>
+
+      <div>
+        <p class="mb-2 text-xs font-medium text-slate-500">Pick active user (parent state)</p>
+        <div class="flex flex-wrap gap-2">
+          @for (u of users; track u.id) {
+            <p-button
+              [label]="u.name"
+              [outlined]="selectedUserId() !== u.id"
+              (onClick)="selectUser(u.id)"
+            />
+          }
+        </div>
+        <p class="mt-2 text-xs text-slate-500">
+          Selected id:
+          <code class="rounded bg-slate-100 px-1 py-0.5 text-slate-700">{{ selectedUserId() }}</code>
+        </p>
+      </div>
+
+      <div class="rounded-md border border-slate-200 bg-slate-50 px-3 py-2">
+        <p class="text-xs font-medium text-slate-500">Parent-held list (constant for this demo)</p>
+        <ul class="mt-2 space-y-1 font-mono text-xs text-slate-700">
+          @for (u of users; track u.id) {
+            <li>{{ u.id }} — {{ u.name }} — {{ u.email }}</li>
+          }
+        </ul>
+      </div>
     </div>
   </p-card>
+
+  <div>
+    <p class="mb-3 text-sm text-slate-600">
+      Input binding in the parent template (conceptually:
+      <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">[user]=&quot;selectedUser()&quot;</code>):
+    </p>
+    <app-parent-child-profile-child [user]="selectedUser()" />
+  </div>
 </section>

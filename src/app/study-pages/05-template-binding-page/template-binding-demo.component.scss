@@ -1,0 +1,20 @@
+:host {
+  display: block;
+}
+
+.demo-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .demo-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,15 +1,63 @@
-<section class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">RxJS &amp; async</h1>
-    <p class="mt-2 max-w-prose leading-relaxed text-slate-600">
-      Placeholder for Observables, operators, async pipe, and tying HTTP or event streams to the UI.
+<section class="rxjs-async-lesson space-y-8">
+  <header class="space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">7. Async data with RxJS</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Observables and the async pipe</h1>
+    <p class="max-w-prose leading-relaxed text-slate-600">
+      Many Angular apps still treat async work as streams. A service exposes an
+      <code class="rounded bg-slate-100 px-1 font-mono text-xs">Observable</code>; the component subscribes
+      (often via <code class="rounded bg-slate-100 px-1 font-mono text-xs">async</code>) and the template
+      branches on loading, data, or failure.
     </p>
-  </div>
+  </header>
+
   <p-card styleClass="shadow-sm border border-slate-200/80">
-    <div
-      class="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600"
-    >
-      Lesson content goes here
+    <ul class="list-inside list-disc space-y-1 text-sm leading-relaxed text-slate-700">
+      <li>
+        <strong class="text-slate-900">concat + timer</strong> — first emission is “loading,” then one delayed
+        “success” or error—similar to mapping an <code class="font-mono text-xs">HttpClient</code> response.
+      </li>
+      <li>
+        <strong class="text-slate-900">catchError</strong> — turns a thrown error into a normal
+        <code class="font-mono text-xs">&#123; kind: 'error', message &#125;</code> value so the UI can recover
+        without killing the stream.
+      </li>
+      <li>
+        <strong class="text-slate-900">async pipe</strong> — below, <code class="font-mono text-xs">uiState$ | async</code>
+        gives the latest value; triggers change detection when new values arrive.
+      </li>
+    </ul>
+  </p-card>
+
+  <p-card header="Mock inventory fetch" styleClass="shadow-sm border border-slate-200/80">
+    <div class="mb-4 flex flex-wrap gap-2">
+      <p-button label="Reload" (onClick)="reload()" />
+      <p-button label="Reload with demo error" severity="secondary" outlined (onClick)="reloadWithFailure()" />
     </div>
+
+    @if (uiState$ | async; as state) {
+      @switch (state.kind) {
+        @case ('loading') {
+          <p class="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            Loading…
+          </p>
+        }
+        @case ('success') {
+          <ul class="divide-y divide-slate-100 rounded-md border border-slate-200">
+            @for (row of state.items; track row.id) {
+              <li class="px-3 py-2 text-sm text-slate-800">{{ row.label }}</li>
+            }
+          </ul>
+        }
+        @case ('error') {
+          <div class="space-y-3 rounded-md border border-red-200 bg-red-50 px-3 py-3 text-sm text-red-900">
+            <p class="font-medium">Error</p>
+            <p>{{ state.message }}</p>
+            <p-button label="Try again" (onClick)="reload()" />
+          </div>
+        }
+      }
+    } @else {
+      <p class="text-sm text-slate-500">Initializing…</p>
+    }
   </p-card>
 </section>

@@ -1,0 +1,29 @@
+<p-card header="Catalog panel (UI only)" styleClass="h-full border border-slate-200/80 shadow-sm">
+  <p class="mb-3 text-xs leading-relaxed text-slate-600">
+    Injects <code class="font-mono text-slate-800">ServiceLayerCatalogService</code>. Renders rows and forwards
+    clicks — no mock JSON in this file.
+  </p>
+  @if (catalog.loading()) {
+    <p class="text-sm text-slate-500">Loading catalog…</p>
+  } @else if (!catalog.loaded()) {
+    <p class="text-sm text-slate-500">Waiting for the parent to call <code class="font-mono text-xs">loadCatalog()</code>.</p>
+  } @else {
+    <ul class="divide-y divide-slate-100 rounded-md border border-slate-200">
+      @for (p of catalog.products(); track p.id) {
+        <li class="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+          <div>
+            <p class="text-sm font-medium text-slate-900">{{ p.name }}</p>
+            <p class="text-xs text-slate-500">{{ p.priceDisplay }}</p>
+          </div>
+          <p-button
+            size="small"
+            [label]="catalog.isFavorite(p.id) ? 'Unstar' : 'Star'"
+            [severity]="catalog.isFavorite(p.id) ? undefined : 'secondary'"
+            [outlined]="!catalog.isFavorite(p.id)"
+            (onClick)="toggleFavorite(p.id)"
+          />
+        </li>
+      }
+    </ul>
+  }
+</p-card>

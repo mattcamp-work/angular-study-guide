@@ -1,15 +1,41 @@
-<section class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Signals</h1>
-    <p class="mt-2 max-w-prose leading-relaxed text-slate-600">
-      Placeholder for signal state, computed values, effects, and how they affect templates.
+<section class="signals-lesson space-y-8">
+  <header class="space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">5. Local UI state with signals</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Signals for view-owned state</h1>
+    <p class="max-w-prose leading-relaxed text-slate-600">
+      Use signals when a component (or a small tree) owns ephemeral UI state: open panels, which tab is
+      selected, temporary highlights—without pushing that noise into global services.
     </p>
-  </div>
-  <p-card styleClass="shadow-sm border border-slate-200/80">
-    <div
-      class="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600"
-    >
-      Lesson content goes here
-    </div>
+  </header>
+
+  <p-card header="Why signals fit local UI state" styleClass="shadow-sm border border-slate-200/80">
+    <ul class="list-inside list-disc space-y-2 text-sm leading-relaxed text-slate-700">
+      <li>
+        <strong class="text-slate-900">Explicit reads.</strong> In templates,
+        <code class="rounded bg-slate-100 px-1 font-mono text-xs">expanded()</code> makes it obvious the view
+        depends on that state, which helps humans and the framework optimize updates.
+      </li>
+      <li>
+        <strong class="text-slate-900">Small, synchronous updates.</strong>
+        <code class="rounded bg-slate-100 px-1 font-mono text-xs">set</code> /
+        <code class="rounded bg-slate-100 px-1 font-mono text-xs">update</code> are easy in event handlers
+        without wrapping async ceremony for purely local toggles.
+      </li>
+      <li>
+        <strong class="text-slate-900">Composable derived state.</strong>
+        <code class="rounded bg-slate-100 px-1 font-mono text-xs">computed()</code> (see the Expand button
+        label in the demo) stays in sync automatically when its signal inputs change—handy for labels, counts,
+        and derived flags.
+      </li>
+      <li>
+        <strong class="text-slate-900">Keeps services focused.</strong> When state is truly local, you avoid
+        bloating shared services with every accordion and dropdown in the app.
+      </li>
+    </ul>
   </p-card>
+
+  <div>
+    <p class="mb-3 text-sm font-medium text-slate-800">Interactive example</p>
+    <app-signals-demo />
+  </div>
 </section>

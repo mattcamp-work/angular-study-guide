@@ -1,0 +1,21 @@
+<p-card styleClass="h-full border border-slate-200/80 shadow-sm">
+  <p class="mb-3 text-xs font-medium uppercase tracking-wide text-slate-500">Child component</p>
+  <p class="mb-1 text-sm text-slate-600">
+    This card only <em>displays</em> a <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">user</code> it
+    receives from above—it does not load users or pick which one is active.
+  </p>
+  <dl class="mt-4 space-y-2 text-sm">
+    <div>
+      <dt class="text-xs font-medium text-slate-500">Name</dt>
+      <dd class="font-medium text-slate-900">{{ user().name }}</dd>
+    </div>
+    <div>
+      <dt class="text-xs font-medium text-slate-500">Email</dt>
+      <dd class="text-slate-800">{{ user().email }}</dd>
+    </div>
+    <div>
+      <dt class="text-xs font-medium text-slate-500">Role</dt>
+      <dd class="text-slate-800">{{ user().role }}</dd>
+    </div>
+  </dl>
+</p-card>

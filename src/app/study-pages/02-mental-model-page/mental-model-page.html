@@ -1,16 +1,83 @@
-<section class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Mental model</h1>
-    <p class="mt-2 max-w-prose leading-relaxed text-slate-600">
-      Placeholder for how to think about Angular UI integration: components, templates, and the digest cycle
-      at a high level.
+<section class="mental-model space-y-8">
+  <header class="space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">1. Angular mental model</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">How data moves in an Angular UI</h1>
+    <p class="max-w-prose leading-relaxed text-slate-600">
+      Most UI work follows one chain: something happens in the browser, state changes (often via a service
+      that talks to an API), and Angular updates what you see.
     </p>
-  </div>
+  </header>
+
   <p-card styleClass="shadow-sm border border-slate-200/80">
-    <div
-      class="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600"
-    >
-      Lesson content goes here
+    <div class="flow-diagram">
+      <div class="flow-step">
+        <span class="flow-step-label">User action</span>
+        <span class="flow-step-note">Click, type, route change…</span>
+      </div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-step">
+        <span class="flow-step-label">UI state change</span>
+        <span class="flow-step-note">Component / signals / service state</span>
+      </div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-step">
+        <span class="flow-step-label">Service / API</span>
+        <span class="flow-step-note">HttpClient, business logic…</span>
+      </div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-step">
+        <span class="flow-step-label">View update</span>
+        <span class="flow-step-note">Template re-renders from state</span>
+      </div>
     </div>
+    <p class="mt-4 max-w-prose text-sm text-slate-600">
+      You do not need every step on every interaction, but when you are debugging “the UI is wrong,” trace
+      this path: where did the state last change, and who owns it?
+    </p>
   </p-card>
+
+  <div class="grid gap-6 lg:grid-cols-2 lg:items-start">
+    <p-card header="Tiny live example" styleClass="shadow-sm border border-slate-200/80 h-full">
+      <div class="space-y-4">
+        <p class="text-sm leading-relaxed text-slate-600">
+          The button calls a method on this page; the method delegates to a small service that pretends to
+          call an API, then updates signals. The paragraph below is bound to those signals—it refreshes
+          automatically.
+        </p>
+        <p-button
+          label="Simulate user action"
+          [loading]="demo.loading()"
+          (onClick)="onDemoClick()"
+        />
+        <div
+          class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800"
+          role="status"
+        >
+          {{ demo.lastMessage() }}
+        </div>
+        <p class="text-xs text-slate-500">Simulated API calls completed: {{ demo.clickCountReadonly() }}</p>
+      </div>
+    </p-card>
+
+    <p-card header="Tree and shared state" styleClass="shadow-sm border border-slate-200/80 h-full">
+      <div class="space-y-3 text-sm leading-relaxed text-slate-600">
+        <p>
+          <strong class="font-medium text-slate-800">Inputs flow down.</strong> Parent components pass data
+          into children with <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">&#64;Input()</code> (or
+          signal inputs). Children should treat that data as read-only configuration from above.
+        </p>
+        <p>
+          <strong class="font-medium text-slate-800">Outputs flow up.</strong> Children notify parents with
+          <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">output()</code> /
+          <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">&#64;Output()</code>. The parent decides
+          what to do next (including calling services).
+        </p>
+        <p>
+          <strong class="font-medium text-slate-800">Shared state lives in services.</strong> When more than
+          one branch of the tree needs the same truth (user session, cart, feature flags), prefer an
+          injectable service (often with signals or RxJS) instead of prop-drilling through many layers.
+        </p>
+      </div>
+    </p-card>
+  </div>
 </section>

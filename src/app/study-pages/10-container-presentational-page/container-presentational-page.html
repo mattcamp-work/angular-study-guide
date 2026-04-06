@@ -1,15 +1,30 @@
-<section class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Container / presentational</h1>
-    <p class="mt-2 max-w-prose leading-relaxed text-slate-600">
-      Placeholder for smart vs dumb components, where data fetching lives, and keeping UI easy to test.
+<section class="container-presentational-lesson space-y-8">
+  <header class="space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">9. Container vs presentational</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Split “brain” and “face”</h1>
+    <p class="max-w-prose leading-relaxed text-slate-600">
+      <strong class="text-slate-900">Containers</strong> fetch, mutate app state, and pick what to pass down.
+      <strong class="text-slate-900">Presentational</strong> components are props in, events out—easy to reuse and
+      snapshot-test because they do not reach for HTTP or global services.
     </p>
-  </div>
+  </header>
+
   <p-card styleClass="shadow-sm border border-slate-200/80">
-    <div
-      class="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600"
-    >
-      Lesson content goes here
-    </div>
+    <ul class="list-inside list-disc space-y-2 text-sm leading-relaxed text-slate-700">
+      <li>
+        <strong class="text-slate-900">One container</strong> below calls the mock data service, stores the
+        selected id, and computes the detail record.
+      </li>
+      <li>
+        <strong class="text-slate-900">Two presentational</strong> children render list and detail from
+        <code class="rounded bg-slate-100 px-1 font-mono text-xs">input()</code> only; list clicks emit an id.
+      </li>
+      <li>
+        The violet banner above the grid is the only “smart” surface in that subtree—everything labeled
+        <span class="whitespace-nowrap font-medium text-emerald-900">Presentational</span> stays dumb.
+      </li>
+    </ul>
   </p-card>
+
+  <app-inventory-container />
 </section>

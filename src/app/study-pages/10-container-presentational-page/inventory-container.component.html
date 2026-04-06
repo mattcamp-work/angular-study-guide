@@ -1,0 +1,25 @@
+<p-card styleClass="mb-6 border border-violet-200/80 bg-violet-50/40 shadow-sm">
+  <p class="text-xs font-semibold uppercase tracking-wide text-violet-900">Container (smart)</p>
+  <p class="mt-1 text-sm leading-relaxed text-slate-700">
+    This component owns wiring: it calls <code class="rounded bg-white px-1 font-mono text-xs">InventoryLessonDataService</code>,
+    keeps <code class="rounded bg-white px-1 font-mono text-xs">selectedId</code>, derives the active row, and passes props
+    into the dumb pieces below.
+  </p>
+  @if (data.items().length === 0) {
+    <p class="mt-2 text-xs text-slate-600">Loading mock data…</p>
+  } @else {
+    <p class="mt-2 text-xs text-slate-600">
+      Loaded <span class="font-mono font-medium text-violet-900">{{ data.items().length }}</span> rows · selected
+      <span class="font-mono font-medium text-violet-900">{{ selectedId() ?? '—' }}</span>
+    </p>
+  }
+</p-card>
+
+<div class="grid gap-6 lg:grid-cols-2 lg:items-stretch">
+  <app-inventory-list-presentational
+    [items]="data.items()"
+    [selectedId]="selectedId()"
+    (itemSelect)="onRowPicked($event)"
+  />
+  <app-inventory-detail-presentational [item]="selectedItem()" />
+</div>

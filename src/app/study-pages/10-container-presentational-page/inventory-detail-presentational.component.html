@@ -1,0 +1,25 @@
+<p-card styleClass="h-full border border-slate-200/80 shadow-sm">
+  <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-emerald-800">Presentational</p>
+  <p class="mb-3 text-xs leading-relaxed text-slate-600">
+    Receives the chosen row via <code class="font-mono text-slate-800">item</code> and renders—no fetches,
+    no selection logic.
+  </p>
+  @if (item(); as row) {
+    <dl class="space-y-3 text-sm">
+      <div>
+        <dt class="text-xs font-medium text-slate-500">Title</dt>
+        <dd class="font-medium text-slate-900">{{ row.title }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium text-slate-500">SKU</dt>
+        <dd class="text-slate-800">{{ row.sku }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium text-slate-500">Note</dt>
+        <dd class="leading-relaxed text-slate-700">{{ row.note }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <p class="text-sm text-slate-500">Select a row in the list to see detail here.</p>
+  }
+</p-card>

@@ -1,15 +1,50 @@
-<section class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Change detection</h1>
-    <p class="mt-2 max-w-prose leading-relaxed text-slate-600">
-      Placeholder for default vs OnPush, when the view updates, and performance-minded patterns.
+<section class="cd-lesson space-y-8">
+  <header class="space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">14. Change detection / predictability</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">When does the UI catch up?</h1>
+    <p class="max-w-prose leading-relaxed text-slate-600">
+      Angular compares your component templates to the latest values they depend on. When something those templates read
+      has changed—often a signal, an input from a parent, or an async pipe emission—Angular refreshes the affected
+      parts of the DOM so what you see matches your model.
     </p>
-  </div>
-  <p-card styleClass="shadow-sm border border-slate-200/80">
-    <div
-      class="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600"
-    >
-      Lesson content goes here
+  </header>
+
+  <p-card header="Plain language" styleClass="shadow-sm border border-slate-200/80">
+    <div class="space-y-3 text-sm leading-relaxed text-slate-700">
+      <p>
+        Think of change detection as “re-read the template bindings when the framework knows data might have moved.”
+        With the default strategy, Angular checks a component more eagerly. With
+        <strong class="text-slate-900">OnPush</strong>, a component can be skipped until an
+        <strong class="text-slate-900">input changes</strong>, an <strong class="text-slate-900">event</strong> fires
+        inside that component, or work tied to change detection (signals, certain pipes, <code class="font-mono text-xs">markForCheck</code> / async) says “look again.”
+      </p>
+      <p>
+        <strong class="text-slate-900">Predictability tip:</strong> prefer replacing state with new values—especially
+        <code class="rounded bg-slate-100 px-1 font-mono text-xs">signal.set</code> /
+        <code class="rounded bg-slate-100 px-1 font-mono text-xs">update</code> or immutable object updates—instead of
+        mutating nested fields in place where nothing references the outer reference. That makes it obvious what
+        changed and easier to reason about refreshes.
+      </p>
     </div>
+  </p-card>
+
+  <p-card header="Explicit tick (default strategy parent)" styleClass="shadow-sm border border-slate-200/80">
+    <p class="mb-3 text-sm text-slate-700">
+      The parent below uses a single <code class="font-mono text-xs">signal</code>. Each click bumps it—one clear, countable state change—so the number in the parent
+      and the input passed into the OnPush child both advance together.
+    </p>
+    <div class="flex flex-wrap items-center gap-3">
+      <p-button label="Bump tick" (onClick)="bump()" />
+      <p class="text-sm text-slate-800">
+        Parent reads: <span class="font-mono font-semibold text-violet-800">{{ tick() }}</span>
+      </p>
+    </div>
+    <div class="mt-4">
+      <app-change-detection-tick-child [tick]="tick()" />
+    </div>
+    <p class="mt-3 text-xs text-slate-600">
+      The child uses <code class="font-mono text-xs">ChangeDetectionStrategy.OnPush</code> but still updates because its
+      <code class="font-mono text-xs">tick</code> input binding changes whenever you bump the parent signal.
+    </p>
   </p-card>
 </section>

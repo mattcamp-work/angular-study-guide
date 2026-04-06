@@ -1,15 +1,34 @@
-<section class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Template binding</h1>
-    <p class="mt-2 max-w-prose leading-relaxed text-slate-600">
-      Placeholder for interpolation, property binding, event binding, two-way binding, and template syntax.
+<section class="template-binding-lesson space-y-8">
+  <header class="space-y-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">4. Template binding basics</p>
+    <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Interpolation, properties, and events</h1>
+    <p class="max-w-prose leading-relaxed text-slate-600">
+      Templates turn class state into DOM: curly braces print values, square brackets push values into
+      properties, and parentheses listen to DOM events.
     </p>
-  </div>
+  </header>
+
   <p-card styleClass="shadow-sm border border-slate-200/80">
-    <div
-      class="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-600"
-    >
-      Lesson content goes here
-    </div>
+    <ul class="list-inside list-disc space-y-1 text-sm leading-relaxed text-slate-700">
+      <li>
+        <strong class="text-slate-900">Interpolation</strong> —
+        <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">{{ syntaxInterpolation }}</code>
+        — renders a string from the component (e.g. the label and its length).
+      </li>
+      <li>
+        <strong class="text-slate-900">Property binding</strong> —
+        <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">{{ syntaxProperty }}</code>
+        — sets an element or directive input (here: <code class="font-mono text-xs">src</code>,
+        <code class="font-mono text-xs">value</code>, <code class="font-mono text-xs">disabled</code>,
+        <code class="font-mono text-xs">class.*</code>).
+      </li>
+      <li>
+        <strong class="text-slate-900">Event binding</strong> —
+        <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">{{ syntaxEvent }}</code>
+        — runs the handler when the DOM fires (here: typing and button click).
+      </li>
+    </ul>
   </p-card>
+
+  <app-template-binding-demo />
 </section>
