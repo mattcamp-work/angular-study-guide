@@ -8,7 +8,7 @@ export interface StudyPageEntry {
   load: () => Promise<Type<unknown>>;
 }
 
-/** Single source for route lazy loaders, nav labels, and menu grouping. */
+/** Single source for route lazy loaders and nav labels (`group` reserved for future use; rail is flat). */
 export const STUDY_PAGES: StudyPageEntry[] = [
   {
     path: '',

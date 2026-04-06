@@ -1,30 +1,24 @@
 import { Component } from '@angular/core';
 import { MenuItem } from 'primeng/api';
-import { PanelMenu } from 'primeng/panelmenu';
+import { Menu } from 'primeng/menu';
 import { STUDY_PAGES } from '../../../shared/study-navigation';
 
-function buildPanelMenuModel(): MenuItem[] {
-  const byGroup = new Map<string, MenuItem[]>();
-  for (const page of STUDY_PAGES) {
-    const leaf: MenuItem = {
-      label: page.label,
-      routerLink: page.path === '' ? '/' : `/${page.path}`,
-      routerLinkActiveOptions: page.path === '' ? { exact: true } : { exact: false },
-    };
-    const list = byGroup.get(page.group) ?? [];
-    list.push(leaf);
-    byGroup.set(page.group, list);
-  }
-  return [...byGroup.entries()].map(([label, items]) => ({ label, items }));
+/** Single flat list: lesson order matches `STUDY_PAGES` (group labels are unused here). */
+function buildFlatMenuModel(): MenuItem[] {
+  return STUDY_PAGES.map((page) => ({
+    label: page.label,
+    routerLink: page.path === '' ? '/' : `/${page.path}`,
+    routerLinkActiveOptions: page.path === '' ? { exact: true } : { exact: false },
+  }));
 }
 
 @Component({
   selector: 'app-left-rail',
   standalone: true,
-  imports: [PanelMenu],
+  imports: [Menu],
   templateUrl: './app-left-rail.component.html',
   styleUrl: './app-left-rail.component.scss',
 })
 export class AppLeftRailComponent {
-  readonly menuModel: MenuItem[] = buildPanelMenuModel();
+  readonly menuModel: MenuItem[] = buildFlatMenuModel();
 }
